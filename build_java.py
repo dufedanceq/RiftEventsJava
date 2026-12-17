@@ -22,7 +22,7 @@ def json_bytes(value):
     return (json.dumps(value, indent=2, ensure_ascii=False) + '\n').encode('utf-8')
 
 def generate_models():
-    # One character source becomes the body part and item JSONs Minecraft understands.
+
     generated = {}
     for file in sorted(SOURCES.glob('*/*.json')):
         if file.stem.endswith('_bow_frames'):
@@ -64,7 +64,6 @@ def find_javac():
             result = subprocess.run([str(javac), '-version'], capture_output=True, text=True)
             if result.returncode == 0 and re.search(r'javac 25(?:\.|\s|$)', result.stdout + result.stderr):
                 return javac
-    # The official portable JDK ZIP can be dropped here; extract only into Tools.
     for archive in tools.glob('*jdk*25*.zip'):
         try:
             with ZipFile(archive) as z:
@@ -161,7 +160,6 @@ def compile_java():
     with tempfile.TemporaryDirectory(prefix='rift_java_') as directory:
         tmp = Path(directory)
         classes = tmp / 'classes'; classes.mkdir()
-        # Fabric API distributes its modules as nested JARs.
         classpath.extend(extract_api(api, tmp))
         classpath.append(api)
         sources = sorted((ROOT / 'src/main/java').rglob('*.java'))
@@ -181,7 +179,6 @@ def compile_java():
         return {p.relative_to(classes).as_posix(): p.read_bytes() for p in classes.rglob('*.class')}
 
 def build():
-    # Source model collections are developer files, not Minecraft resources.
     generated = generate_models()
     files = {p.relative_to(PACK).as_posix(): p.read_bytes()
              for p in PACK.rglob('*') if p.is_file() and not p.is_relative_to(SOURCES)}
