@@ -16,12 +16,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
-/**
- * Native Java event controller: starts events, counts down, selects waves,
- * tracks enemies and health bars, distributes rewards and ends the event.
- * Existing resource functions are used only for entity construction, rig
- * rendering, visual effects and item prototypes.
- */
 final class RiftController {
     private static final int DURATION = 20 * 60 * 6;
     private static final int WAVE_DELAY = 60;
@@ -44,7 +38,7 @@ final class RiftController {
     }
 
     void tick() {
-        // The load function creates resource-backed score objectives and animation keys.
+
         if (world == null || !state.ready()) return;
 
         int clock = state.add("#clock", 1);
@@ -53,7 +47,6 @@ final class RiftController {
         if (state.get("#active") == 0) tickIdle();
         else tickActive();
 
-        // Java owns event rules. The resource layer only renders existing rigs.
         resource("world_tick", origin());
         updateBossBar();
     }
@@ -65,7 +58,6 @@ final class RiftController {
             return;
         }
 
-        // Remove abandoned render entities, without touching ordinary Minecraft mobs.
         for (Entity entity : eventEntities()) entity.discard();
         List<ServerPlayer> eligible = world.players().stream()
                 .filter(p -> !p.isCreative() && !p.isSpectator()).toList();
@@ -74,7 +66,6 @@ final class RiftController {
         if (state.get("#cooldown") > 0) state.add("#cooldown", -1);
         if (state.get("#cooldown") <= 0) {
             ServerPlayer player = eligible.get(ThreadLocalRandom.current().nextInt(eligible.size()));
-            // Placement leverages the vanilla spreadplayers terrain-safe command.
             resource("spawn_near", at(player));
             Entity marker = firstTagged("rift.new");
             if (marker != null) begin(marker);
@@ -116,7 +107,6 @@ final class RiftController {
             return;
         }
         if (anchor == null) {
-            // The chunk may be unloaded; wait for it until the event timer ends.
             CustomBossEvent bar = bar(EVENT_BAR);
             if (bar != null) bar.removeAllPlayers();
             return;
@@ -158,7 +148,6 @@ final class RiftController {
             RiftType.Enemy enemy = enemies.get(i);
             double[] offset = OFFSETS[i];
             Vec3 position = new Vec3(anchor.getX() + offset[0], anchor.getY(), anchor.getZ() + offset[1]);
-            // Use the retained per-enemy rig and attributes to construct its appearance.
             command(source.withPosition(position), "execute summon minecraft:" + enemy.baseEntity()
                     + " run function rift_events:mob/" + enemy.modelFunction());
         }
