@@ -4,7 +4,6 @@ import net.minecraft.world.BossEvent.BossBarColor;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
-/** Original enemy composition, now expressed as Java data rather than MCFunction branches. */
 enum RiftType {
     VOID(1, "void", BossBarColor.PURPLE, "zombie", "skeleton", "zombie"),
     EMBER(2, "ember", BossBarColor.RED, "husk", "blaze", "husk"),
