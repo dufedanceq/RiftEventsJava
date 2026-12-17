@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "rift_events",
+  "version": "1.6.0",
+  "name": "Rift Events",
+  "description": "Server-side Java rift controller with original animated resource models.",
+  "authors": [
+    "Артем Никифоров"
+  ],
+  "environment": "*",
+  "license": "MIT",
+  "icon": "assets/rift_events/icon.png",
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "26.2",
+    "fabric-api": "*"
+  },
+  "entrypoints": {
+    "main": [
+      "ua.riftevents.RiftEventsMod"
+    ]
+  }
+}
