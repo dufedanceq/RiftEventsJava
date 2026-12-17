@@ -4,8 +4,6 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.scores.Objective;
 import net.minecraft.world.scores.ScoreHolder;
 import net.minecraft.world.scores.Scoreboard;
-
-/** Persistent event state backed by the Minecraft scoreboard, compatible with existing saves. */
 final class RiftState {
     private final Scoreboard scoreboard;
     RiftState(MinecraftServer server) { scoreboard = server.getScoreboard(); }
